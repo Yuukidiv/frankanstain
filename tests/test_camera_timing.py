@@ -9,16 +9,16 @@ from unittest.mock import patch
 
 import numpy as np
 
-from frankacv.diagnostics import CameraReport
-from frankacv.kinematics import Kinematics
-from frankacv.session import Session
-from frankacv.view import camera_status
-from frankacv.vision import CameraTiming, Observation
+from frankanstain.diagnostics import CameraReport
+from frankanstain.kinematics import Kinematics
+from frankanstain.session import Session
+from frankanstain.view import camera_status
+from frankanstain.vision import CameraTiming, Observation
 
 
 class CameraTimingTests(unittest.TestCase):
     def setUp(self):
-        mock = patch("frankacv.session.Camera")
+        mock = patch("frankanstain.session.Camera")
         self.camera = mock.start().return_value
         self.addCleanup(mock.stop)
         self.s = Session(Kinematics(), "camera")

@@ -9,19 +9,19 @@ Use the **same recorded clip** for both methods. This optional benchmark reads a
 3. Hold the palm at 40 cm around 3 s, then 60 cm around 5 s. Stay still for at least 0.3 s on either side of each timestamp. Keep recording past the last hold. For the full test, alternate 40 and 60 cm five times each.
 4. For a tilt test, add a mark at 50 cm while rotating the wrist in place. Check for unwanted displacement or a tracking pause on that row.
 
-## Run from the frankaCV folder in PowerShell
+## Run from the frankanstain folder in PowerShell
 
 Use the project's camera environment, including OpenCV, MediaPipe and `assets/hand_landmarker.task`. Supply the clip path and pairs of **seconds:metres** at the centers of the holds. The first pair sets the calibration distance. Replace the example timestamps with your own.
 
 ```powershell
-.\.venv\Scripts\python.exe -m frankacv.depth_bench .\hand.mp4 --marks 1:0.50 3:0.40 5:0.60 --out palm.csv
+.\.venv\Scripts\python.exe -m frankanstain.depth_bench .\hand.mp4 --marks 1:0.50 3:0.40 5:0.60 --out palm.csv
 ```
 
 To compare both methods, install these extra dependencies once. The first run with `--metric` downloads the [Depth Anything V2 Metric Indoor Small checkpoint](https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf) trained on Hypersim. Inference runs locally on CUDA when available, otherwise on CPU.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install "torch>=2.6,<3" "transformers>=4.49,<5" pillow safetensors
-.\.venv\Scripts\python.exe -m frankacv.depth_bench .\hand.mp4 --marks 1:0.50 3:0.40 5:0.60 --metric --out comparison.csv
+.\.venv\Scripts\python.exe -m frankanstain.depth_bench .\hand.mp4 --marks 1:0.50 3:0.40 5:0.60 --metric --out comparison.csv
 ```
 
 Use a new CSV name on repeat runs. If you have calibrated your camera, add `--focal-px` followed by the focal length in pixels at the clip resolution.

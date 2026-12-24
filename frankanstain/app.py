@@ -109,7 +109,7 @@ class Application:
         self.rendering = None
         self.generation = 0
         self.closed = False
-        window.title("frankaCV   |   Franka Research 3   •   Simulation")
+        window.title("frankanstain   |   Franka Research 3   •   Simulation")
         window.configure(bg="#000000")
         self.scale = min(1., (window.winfo_screenheight()-95)/H,
                          (window.winfo_screenwidth()-40)/W)
@@ -305,7 +305,7 @@ class Application:
             self.report.update(s, now, dt)
             status = self.report.status(now)
             if status != self.report_status:
-                self.window.title(f"frankaCV   |   Simulazione   |   {status}")
+                self.window.title(f"frankanstain   |   Simulazione   |   {status}")
                 self.report_status = status
         self._paint_if_ready(now)
         self.window.after(4, self.tick)

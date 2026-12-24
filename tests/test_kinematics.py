@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from frankacv.kinematics import Kinematics, frames
+from frankanstain.kinematics import Kinematics, frames
 
 
 class KinematicsTests(unittest.TestCase):

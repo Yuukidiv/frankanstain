@@ -6,7 +6,7 @@ from unittest.mock import MagicMock, patch
 
 import numpy as np
 
-from frankacv.vision import PalmEstimator, Tracker
+from frankanstain.vision import PalmEstimator, Tracker
 
 
 SIZE = np.array([640, 480])
@@ -69,11 +69,11 @@ class VisionTests(unittest.TestCase):
             self.assertLess(obs.palm_px[0], SIZE[0] / 2)  # left in raw image
 
     def test_projected_hand_drives_arm_and_recovers_after_loss(self):
-        from frankacv.control import log, norm, exp
-        from frankacv.kinematics import Kinematics
-        from frankacv.session import Session
+        from frankanstain.control import log, norm, exp
+        from frankanstain.kinematics import Kinematics
+        from frankanstain.session import Session
 
-        with patch("frankacv.session.Camera") as camera:
+        with patch("frankanstain.session.Camera") as camera:
             s = Session(Kinematics(), "camera")
             source = camera.return_value.sample
             dt = 1/30

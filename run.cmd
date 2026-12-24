@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 if not exist ".venv\Scripts\python.exe" call setup.cmd auto
 if errorlevel 1 goto failed
-".venv\Scripts\python.exe" -m frankacv %*
+".venv\Scripts\python.exe" -m frankanstain %*
 if errorlevel 1 goto failed
 exit /b 0
 :failed

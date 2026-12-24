@@ -1,4 +1,4 @@
-"""Launch frankaCV on a simulator, never on a physical robot."""
+"""Launch frankanstain on a simulator, never on a physical robot."""
 import argparse
 import os
 import sys
@@ -12,7 +12,7 @@ from .session import Session, build_sim
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(prog="python -m frankanstain", description=__doc__)
     parser.add_argument("--backend", choices=("auto","kinematic","mujoco"), default="auto")
     parser.add_argument("--native", action="store_true", help="Also open the native MuJoCo mesh viewer")
     parser.add_argument("--mode", choices=("demo","manual","camera"), default="demo")
@@ -43,7 +43,7 @@ def main():
                     args.rotation_gain, camera_map=args.camera_map)
         run(s, args.log, args.native, args.diagnose)
     except (ValueError, ImportError, OSError, RuntimeError) as exc:
-        print(f"frankaCV: {exc}",file=sys.stderr)
+        print(f"frankanstain: {exc}",file=sys.stderr)
         print("Run setup.cmd for full support or try --backend kinematic for offline use.",file=sys.stderr)
         return 1
     return 0

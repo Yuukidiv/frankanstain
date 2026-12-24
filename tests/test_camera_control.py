@@ -5,15 +5,15 @@ from dataclasses import replace
 
 import numpy as np
 
-from frankacv.kinematics import Kinematics
-from frankacv.session import Session
-from frankacv.vision import Observation
-from frankacv.view import camera_status
+from frankanstain.kinematics import Kinematics
+from frankanstain.session import Session
+from frankanstain.vision import Observation
+from frankanstain.view import camera_status
 
 
 class CameraControlTests(unittest.TestCase):
     def setUp(self):
-        stub = patch("frankacv.session.Camera")
+        stub = patch("frankanstain.session.Camera")
         self.sample = stub.start().return_value.sample
         self.addCleanup(stub.stop)
         self.s = Session(Kinematics(), "camera")

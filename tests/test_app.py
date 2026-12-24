@@ -4,11 +4,11 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from frankacv.app import Application
-from frankacv.kinematics import Kinematics
-from frankacv.session import Session
-from frankacv.vision import Observation
-from frankacv.view import FRONT, OBLIQUE, VIEW_BUTTONS, VIEW_TOP, VIEW_BOTTOM, View
+from frankanstain.app import Application
+from frankanstain.kinematics import Kinematics
+from frankanstain.session import Session
+from frankanstain.vision import Observation
+from frankanstain.view import FRONT, OBLIQUE, VIEW_BUTTONS, VIEW_TOP, VIEW_BOTTOM, View
 
 
 class UiTests(unittest.TestCase):
@@ -44,13 +44,13 @@ class UiTests(unittest.TestCase):
             self.assertTrue(s.clutch.active)
             app.key_up(SimpleNamespace(keysym="space"))
             self.assertFalse(s.clutch.active)
-            with patch("frankacv.session.Camera") as stub:
+            with patch("frankanstain.session.Camera") as stub:
                 stub.return_value.sample.return_value = Observation(0.,reason="Test camera")
                 app.key_down(SimpleNamespace(keysym="3"))
                 s.step(1.,.01)
                 app.draw()
                 from time import perf_counter
-                from frankacv.view import HOLD_BUTTON
+                from frankanstain.view import HOLD_BUTTON
                 x1,y1,x2,y2 = HOLD_BUTTON
                 click = SimpleNamespace(x=(x1+x2)*app.scale/2,y=(y1+y2)*app.scale/2)
                 stub.return_value.sample.return_value = Observation(

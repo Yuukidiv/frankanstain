@@ -7,8 +7,8 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 
-from frankacv.kinematics import Kinematics
-from frankacv.physics import Physics, _scene_xml
+from frankanstain.kinematics import Kinematics
+from frankanstain.physics import Physics, _scene_xml
 
 
 MODEL = Path(__file__).resolve().parents[1] / "assets" / "franka_fr3" / "fr3.xml"
@@ -60,7 +60,7 @@ class PhysicsTests(unittest.TestCase):
 
     def test_native_theme_only_changes_display_copy(self):
         from copy import copy
-        from frankacv.app import style_mesh
+        from frankanstain.app import style_mesh
 
         model = self.arm.model
         original = model.geom_matid.copy()

@@ -3,9 +3,9 @@ from unittest.mock import patch
 from dataclasses import replace
 import numpy as np
 
-from frankacv.control import Motion, Pose, Clutch, exp, log, norm
-from frankacv.kinematics import Kinematics
-from frankacv.session import Session, demo_obs, COURSE, INTERVAL
+from frankanstain.control import Motion, Pose, Clutch, exp, log, norm
+from frankanstain.kinematics import Kinematics
+from frankanstain.session import Session, demo_obs, COURSE, INTERVAL
 
 
 class ControlTests(unittest.TestCase):

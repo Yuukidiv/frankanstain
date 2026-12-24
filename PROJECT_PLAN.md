@@ -1,4 +1,4 @@
-# frankaCV | Project roadmap
+# frankanstain | Project roadmap
 
 **Updated 16 December 2026** · Simulation only · [Setup and controls](README.md)
 

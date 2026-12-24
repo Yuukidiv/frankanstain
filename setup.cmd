@@ -24,11 +24,11 @@ if errorlevel 1 goto error
 "%PY%" fetch_assets.py
 if errorlevel 1 goto error
 echo Checking MediaPipe with a blank frame. The webcam stays off during setup.
-"%PY%" -c "from frankacv.vision import Tracker; import numpy as np; detector=Tracker('assets/hand_landmarker.task'); detector.process(np.zeros((480,640,3),dtype=np.uint8),1.0); detector.close()"
+"%PY%" -c "from frankanstain.vision import Tracker; import numpy as np; detector=Tracker('assets/hand_landmarker.task'); detector.process(np.zeros((480,640,3),dtype=np.uint8),1.0); detector.close()"
 if errorlevel 1 goto error
 "%PY%" -m unittest discover -s tests -q
 if errorlevel 1 goto error
-"%PY%" -m frankacv --backend mujoco --verify
+"%PY%" -m frankanstain --backend mujoco --verify
 if errorlevel 1 goto error
 echo Setup complete. Open run.cmd to start the simulator.
 if "%~1"=="" pause

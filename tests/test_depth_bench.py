@@ -6,8 +6,8 @@ from unittest.mock import Mock, patch
 
 import numpy as np
 
-from frankacv import depth_bench as bench
-from frankacv.vision import Observation
+from frankanstain import depth_bench as bench
+from frankanstain.vision import Observation
 
 
 MARKS = [(1, 0.50), (3, 0.40), (5, 0.60)]

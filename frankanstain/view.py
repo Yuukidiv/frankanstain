@@ -369,9 +369,9 @@ class View:
         # A single navigation line leaves the full canvas black behind the arm.
         d.line([(29,28),(39,38),(29,48)],GREEN,3)
         d.line((43,48,55,48),GREEN,3)
-        label(d,(69,38),"franka",27,TEXT,True)
-        label(d,(159,38),"CV",27,GREEN,True)
-        label(d,(220,39),"FR3  /  SIM",14,MUTED)
+        label(d,(69,38),"frankan",27,TEXT,True)
+        label(d,(69 + font(27, True, True).getlength("frankan"),38),"stain",27,GREEN,True)
+        label(d,(280,39),"FR3  /  SIM",14,MUTED)
         d.line((24,71,1136,71),LINE)
         for x,w,k,t in BUTTONS:
             on = s.mode == k

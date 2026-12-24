@@ -5,10 +5,10 @@ from unittest.mock import patch
 
 import numpy as np
 
-from frankacv.kinematics import Kinematics
-from frankacv.session import Session
-from frankacv.view import camera_status
-from frankacv.vision import CameraTiming, Observation, closed_fist
+from frankanstain.kinematics import Kinematics
+from frankanstain.session import Session
+from frankanstain.view import camera_status
+from frankanstain.vision import CameraTiming, Observation, closed_fist
 
 
 def fingers(curled):
@@ -44,7 +44,7 @@ class GestureTests(unittest.TestCase):
 
 class ResetTests(unittest.TestCase):
     def setUp(self):
-        stub = patch("frankacv.session.Camera")
+        stub = patch("frankanstain.session.Camera")
         self.sample = stub.start().return_value.sample
         self.addCleanup(stub.stop)
         self.s = Session(Kinematics(), "camera")
