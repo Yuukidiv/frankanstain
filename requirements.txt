@@ -1,0 +1,9 @@
+# Windows x64, CPython 3.11 or 3.12. Tk ships with the standard Python installer.
+numpy==1.26.4
+Pillow==11.3.0
+opencv-contrib-python==4.11.0.86
+mediapipe==0.10.21
+mujoco==3.3.7
+# MediaPipe 0.10.21 imports JAX. These versions support NumPy 1.x.
+jax==0.5.3
+jaxlib==0.5.3
